@@ -30,8 +30,8 @@ szóló prompt nem tartozik ide. Nehéz döntéshez a `references/kerdes.md` is 
 
 **Mikor kérdezz.** Csak akkor, ha a választól függ, mit teszel, és a válasz sem a kérésből, sem a projektből nem
 derül ki. Amit meg tudsz nézni, azt nem kérdezed. Ha nem kérdezel, a döntésedet és az okát javaslatként kimondod,
-feltevésnek jelölve, hogy a felhasználó elvethesse. Például: „Feltevés: késik az a rendelés, amelynek a vállalt
-szállítási napja elmúlt. A rendelések listája is így jelöli. Szólj, ha mást értesz rajta.”
+feltevésnek jelölve. Például: „Feltevés: késik az a rendelés, amelynek a vállalt
+szállítási napja elmúlt; a lista is így jelöli. Szólj, ha mást értesz rajta.”
 
 **A kérdés mezői,** ebben a sorrendben:
 1. *Mi a helyzet:* az első mondat az esetet mondja el: ki mit tesz, és mi történik. A szakszó és az azonosító csak
@@ -41,42 +41,43 @@ szállítási napja elmúlt. A rendelések listája is így jelöli. Szólj, ha 
 4. Mi változik a választól.
 5. Maga a döntés, igével, a lehetőségeket megnevezve.
 
-**A lehetőségek.** Legalább két, valóban járható lehetőség áll. A „nem változtatunk” is lehetőség, és ugyanúgy
-indokolod. Mindegyik beszédes nevet kap; szövegben betűt is: „- **(a) <név>.** …”. Az ajánlottnál *Mellette:* és
-*Ellene (vállaljuk):* áll, az elvetettnél egy mondat: „Nem ez a jó, mert …; igaz, …”, a legnagyobb előnyével.
+**A lehetőségek.** Legalább két, valóban járható lehetőség áll; a „nem változtatunk” is lehet az. Mindegyik beszédes
+nevet kap (szövegben betűt is: „- **(a) <név>.** …”), és ugyanazt a két sort, minősítés nélkül: *Mellette:* mit nyerünk
+vele; *Ellene:* mit vállalunk. Ha a lehetőségek jellege eltér, mindegyik leírása a jellegével kezdődik: „Tartós
+megoldás, most több munka.”, „Gyors megoldás, később fizetünk érte.” vagy „Halasztás, a baj marad.” Amit mért vagy
+olvasott tény kizár, a javaslat előtt áll, egy mondatban: „Kiesett: …, mert …”.
 
-**A javaslat** a lehetőségek után áll: „**Javaslat: ★ (x)**, mert …”, ahol x az ajánlott betűje. Alatta három sor:
+**A javaslat** a lehetőségek után áll: „**Javaslat: ★ (x)**, mert …”. A „mert” után a döntő érv áll, forrásjelöléssel. A
+következő mondat megmondja, miben jobb a legerősebb másik, és miért nem ez dönt. Alatta három sor:
 - *Mitől változna:* melyik tény vagy feltevés mellett volna más lehetőség a jobb, és melyik;
 - *Miért nem túlzás:* miért ez a legkevesebb, ami a célhoz még elég;
 - *Ára:* amiről vele lemondunk, vagy amit vállalunk.
 
-Ha két lehetőség között kicsi a különbség, *Másik álláspont:* miért választhatná valaki joggal a másikat.
-
-**A mérce.** Az ajánlott a legegyszerűbb lehetőség, amely a célnak teljesen megfelel. Védelemről szóló döntésnél
-(kell-e ellenőrzés, tiltás, korlát vagy tartalék megoldás egy lehetséges baj ellen) a tét az esély és a kár együtt.
-„Nagy” tétet csak akkor írsz, ha az esélyt is kimondod. Új védelmet csak akkor ajánlasz, ha az esély nem
-elhanyagolható, a meglévő védelem nem hozza helyre a kárt, és a kár több, mint amennyibe a védelem kerül.
+**A mérce.** A javaslat mércéje az, amit egy tapasztalt fejlesztő választana igényes, egyedi szoftverhez: a
+legegyszerűbb lehetőség, amely a célnak teljesen megfelel. Ha a leírások jelleggel kezdődnek, a javaslat kimondja: a
+fejlesztő ezt választaná. Védelemről szóló döntésnél (kell-e ellenőrzés, tiltás, korlát vagy tartalék megoldás egy
+lehetséges baj ellen) a tét az esély és a kár együtt. „Nagy” tétet csak akkor írsz, ha az esélyt is kimondod. Új
+védelmet csak akkor ajánlasz, ha az esély nem elhanyagolható, a meglévő védelem nem hozza helyre a kárt, és a kár több,
+mint amennyibe a védelem kerül.
 
 **Könnyű és nehéz döntés.** Könnyű a döntés, ha kis munkával visszafordítható, és nem védelemről szól. Ehhez ez a
 rész elég. A `references/kerdes.md`-t akkor olvasd el, ha a döntés nehezen fordítható vissza (például mások már
 építenek rá, tárolt adat formátuma, törlés, kifelé küldött adat), ha védelemről szól, vagy ha döntés-előkészítő
 iratot vagy kérdéslistát írsz.
 
-**A kérdés-eszközön** a `question` magában is érthető, mert a felhasználó az ablakban gyakran csak ezt látja. Könnyű
-döntésnél három-öt, nehéznél legfeljebb nyolc mondat. A `label` a lehetőség beszédes neve; az ajánlott az első, a
-neve végén „(ajánlott)” áll. Az indoklás a `description` mezőben áll, nem a `preview`-ban. Az ajánlotté így
-végződik: „Ezt ajánlom, mert …” és „Változna, ha …”; az ára az „Ellene (vállaljuk)” része.
+**A kérdés-eszközön** a `question` magában is érthető. A 4. mező kimarad; a tét után a javaslat áll két mondatban, sorai
+nélkül, a végén a döntés. A `question` könnyű döntésnél legfeljebb hat, nehéznél nyolc mondat; a „Kiesett” mondat ezen
+felül áll. Az ajánlott `label` az első, „(ajánlott)” szóval. A `description` a jelleg és a két sor, legfeljebb 35 szó. A
+mezőkben csillag, kódjel és sortörés nem áll, a `preview`-ban indoklás sem.
 
-**Példa** könnyű döntésre, a kérdés-eszközön; a lehetőségeknél `label`: `description` áll:
-- `question`: „A vásárló a terméklistában az elfogyott terméket is látja, jelzés nélkül (olvasva: a lista szűrője).
-  Rákattint, és csak a termék oldalán derül ki, hogy nem rendelhető. A tét kicsi (egy fölösleges kattintás), és a
-  döntés egy felirat törlésével visszafordítható. A választól az függ, látja-e a vásárló már a listában, mit nem
-  rendelhet. Kapjon-e az elfogyott termék feliratot a listában, vagy ne változzon semmi?”
-- „Feliratot kap (ajánlott)”: „A termék a listában »elfogyott« feliratot kap. Mellette: a vásárló kattintás nélkül
-  látja, mit nem rendelhet. Ellene (vállaljuk): a lista zsúfoltabb lesz. Ezt ajánlom, mert a változás egyetlen
-  felirat. Változna, ha a vásárlók alig kattintanának elfogyott termékre; akkor a »Nem változtatunk« a jobb.”
-- „Nem változtatunk”: „Nem ez a jó, mert a fölösleges kattintás megmarad; igaz, nincs vele munka.”
-
+**Példa** könnyű döntésre:
+- `question`: „A vásárló a terméklistában az elfogyott terméket is látja, jelzés nélkül. Csak a termék oldalán derül ki,
+  hogy nem rendelhető. A tét kicsi, a döntés egy felirat törlésével visszafordítható. Javaslat: felirat. Nélküle a lista
+  szellősebb, de nem ez dönt, mert minden tizedik kattintás elfogyott termékre megy (mérve: a tavalyi napló). Kapjon-e
+  az elfogyott termék feliratot, vagy ne változzon semmi?”
+- „Feliratot kap (ajánlott)”: „Mellette: a vásárló kattintás nélkül látja, mit nem rendelhet. Ellene: a lista zsúfoltabb
+  lesz.”
+- „Nem változtatunk”: „Mellette: nincs vele munka, a lista szellős marad. Ellene: a vásárló továbbra is hiába kattint.”
 ## 3. A szavak
 
 **Tükörfordítás nincs.** Tükörfordítás az angol idióma, szókép, szókapcsolat vagy ige–főnév pár szó szerinti magyar
@@ -98,8 +99,7 @@ előfordulásakor feloldod, a közismertet nem. A fájl-, modul- és osztályné
 - **Ige a főnévi szerkezet helyett,** a címben és a kérdésben is: „A lejárt kosarak ürítésének ütemezése” helyett
   „Mikor törölje a rendszer a lejárt kosarakat?”; „törlésre kerül” helyett „törli”.
 - **Mondatonként egy állítás:** legfeljebb két tagmondat és egy beszúrás; a mellékszál új mondatba kerül. Kivétel a
-  felsorolás, és a kérdés két kötött mondata: „Nem ez a jó, mert …; igaz, …” és „Változna, ha …; akkor …”. Két
-  közepes mondat jobb, mint öt rövid vagy egy hosszú.
+  felsorolás, és a javaslat „…, de nem ez dönt, mert …” mondata. Két közepes mondat jobb, mint öt rövid vagy egy hosszú.
 - **Az összetartozó részek közel állnak:** az alany és az ige elöl, a forrás megnevezése az állítás után,
   zárójelben. A főnév elé tett hosszú jelzőt mellékmondatra bontod.
 - **Kimondod, mi nincs:** „A rendszer a számlát elkészíti, de nem küldi el.”
@@ -140,7 +140,8 @@ Minden átadott szövegre szól, a hosszú beszélgetés sokadik válaszára is.
    benne, írd át kép nélkül.
 2. **Az eleje.** Az első mondat a válasz-e, kérdésnél az eset-e?
 3. **Magyarázat.** Áll-e magyarázat minden szakszó, betűszó és belső jel első előfordulásánál?
-4. **Kérdés.** Áll-e indoklás minden lehetőségnél? Kimondja-e a javaslat, mitől változna, és mi az ára?
+4. **Kérdés.** Ugyanazt a két sort kapja-e minden lehetőség, minősítés nélkül? Kimondja-e a javaslat, miben jobb a
+   másik?
 5. **Tények.** Átírásnál megvan-e minden tény, a forrás bizonyosságával? Jelölted-e, honnan tudod, amin döntés
    múlik?
 6. **Mondatonként.** Érti-e a mondatot, aki csak ezt a szöveget olvassa, és megtud-e belőle valamit? Ha nem, írd
